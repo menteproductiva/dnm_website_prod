@@ -1,65 +1,62 @@
 "use client";
+
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 export const Modal = ({
   isVisible,
-  setIsVisible,
+  onClose,
 }: {
   isVisible: boolean;
-  setIsVisible: React.Dispatch<React.SetStateAction<boolean>>;
+  onClose: () => void;
 }) => {
   const modalRef = useRef<HTMLElement>(null);
   const t = useTranslations("welcome_window");
 
-  // ---- When Modal is open, disable scroll ----
   useEffect(() => {
-    if (isVisible) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-
+    if (!isVisible) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "unset"; // Cleanup on unmount
+      document.body.style.overflow = prevOverflow;
     };
   }, [isVisible]);
 
-  // ---- Close Modal when "Esc" key is pressed ----
   useEffect(() => {
+    if (!isVisible) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsVisible(false);
+      if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [isVisible, onClose]);
 
-  // ---- Do not return anything if Modal is not open ----
   if (!isVisible) return null;
 
-  // ---- Close Modal if user clicks outside of it ----
   const handleBackdropClick = (e: React.MouseEvent) => {
-    // If the click is on the backdrop (not the <section> or its children)
     if (modalRef.current && !modalRef.current.contains(e.target as Node)) {
-      setIsVisible(false);
+      onClose();
     }
   };
 
   return (
     <div
-      className="top-0 z-50 fixed flex bg-black/30 w-screen h-screen"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcome-modal-title"
+      className="top-0 z-50 fixed flex bg-black/30 w-screen h-dvh"
       onClick={handleBackdropClick}
     >
       <section
-        className="relative flex flex-col gap-5 m-auto px-2 md:px-10 xl:px-14 py-10 md:py-10 xl:py-14 w-5/6 md:w-fit h-fit text-white align-middle"
+        className="relative flex flex-col gap-5 m-auto px-4 md:px-10 xl:px-14 py-10 md:py-10 xl:py-14 w-5/6 md:w-fit h-fit text-white align-middle"
         ref={modalRef}
       >
-        {/* Background and border gradient  */}
+        {/* Background and border gradient */}
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
-          className="top-0 left-0 z-0 absolute backdrop-blur-md w-full h-full overflow-visible"
+          className="top-0 left-0 z-0 absolute backdrop-blur-md w-full h-full overflow-visible pointer-events-none"
         >
           <defs>
             <linearGradient
@@ -89,7 +86,6 @@ export const Modal = ({
             y=".5%"
             width="99.5%"
             height="99%"
-            // className="rounded-2xl"
             rx="3vh"
             ry="3vh"
             stroke="url(#modalGradient)"
@@ -101,56 +97,49 @@ export const Modal = ({
             }}
           />
         </svg>
-        {/* TOP IMAGES  */}
-        <p className="relative flex flex-row justify-center gap-5 h-20">
+
+        {/* TOP IMAGES */}
+        <div className="relative flex flex-row justify-center gap-5 h-20">
           <Image
             src="/branding/isotipo.svg"
-            alt="isotipo.svg"
+            alt=""
             height={200}
             width={200}
             className="w-1/4 lg:w-auto h-auto lg:h-full"
           />
-        </p>
+        </div>
 
-        <p className="relative w-full font-bold text-center">{t("title")}</p>
+        <p
+          id="welcome-modal-title"
+          className="relative w-full font-bold text-center"
+        >
+          {t("title")}
+        </p>
 
         <p className="relative flex flex-col gap-2">
           <span className="w-full text-center">
-            <span> {t("paragraph1.text1")}</span>
-            <span> {t("paragraph1.text2")}</span>
-            <span> {t("paragraph1.text3")}</span>
+            <span>{t("paragraph1.text1")}</span>
+            <span>{t("paragraph1.text2")}</span>
+            <span>{t("paragraph1.text3")}</span>
           </span>
           <span className="w-full text-center">
-            <span> {t("paragraph2.text1")}</span>
-            <span> {t("paragraph2.text2")}</span>
-            <span> {t("paragraph2.text3")}</span>
+            <span>{t("paragraph2.text1")}</span>
+            <span>{t("paragraph2.text2")}</span>
+            <span>{t("paragraph2.text3")}</span>
             <br />
-            <span className="text-primary2-500">{t("link")} </span>
+            <span className="text-primary2-500">{t("link")}</span>
           </span>
-
-          {/* <span className="w-full text-center">
-            <span> {t("paragraph3.text1")}</span>
-            <span> {t("paragraph3.text2")}</span>
-            <span> {t("paragraph3.text3")}</span>
-          </span> */}
         </p>
 
-        <p className="relative flex md:flex-row flex-col justify-center md:justify-around items-center gap-5 md:gap-0 w-full text-sm md:text-lg">
-          {/* <Link
-            href="/"
-            className="bg-primary2-500 md:mt-auto px-5 md:px-6 py-2 md:py-3 border-2 border-primary2-500 rounded-xl w-3/5 md:w-2/5 text-center"
-          >
-            {t("btn_gift")}
-          </Link> */}
-          <span
-            onClick={() => {
-              setIsVisible(false);
-            }}
-            className="px-5 md:px-6 py-2 md:py-3 border-2 border-primary2-500 rounded-xl w-3/5 md:w-2/5 text-center cursor-pointer"
+        <div className="relative flex md:flex-row flex-col justify-center md:justify-around items-center gap-5 md:gap-0 w-full text-sm md:text-lg">
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-5 md:px-6 py-2 md:py-3 border-2 border-primary2-500 hover:bg-primary2-500 rounded-xl w-3/5 md:w-2/5 text-center text-white transition-colors duration-200 cursor-pointer"
           >
             {t("btn_explore")}
-          </span>
-        </p>
+          </button>
+        </div>
       </section>
     </div>
   );

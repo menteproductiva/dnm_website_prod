@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 @theme {
+  /* --- Fonts --- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
   /* --- Colors --- */
-  --color-base: var(--color-base);
+  --color-surface-base: var(--surface-base);
   --color-form-background: #000;
 
   /* Neutral Group */
@@ -17,13 +20,17 @@
   --color-neutral1-800: var(--color-neutral1-800);
   --color-neutral1-900: var(--color-neutral1-900);
 
-  /* Neutral Group */
+  /* Neutral 2 Group */
   --color-neutral2-50: var(--color-neutral2-50);
   --color-neutral2-100: var(--color-neutral2-100);
   --color-neutral2-200: var(--color-neutral2-200);
   --color-neutral2-300: var(--color-neutral2-300);
   --color-neutral2-400: var(--color-neutral2-400);
   --color-neutral2-500: var(--color-neutral2-500);
+  --color-neutral2-600: var(--color-neutral2-600);
+  --color-neutral2-700: var(--color-neutral2-700);
+  --color-neutral2-800: var(--color-neutral2-800);
+  --color-neutral2-900: var(--color-neutral2-900);
 
   /* Primary Group */
   --color-primary1-50: var(--color-primary1-50);
@@ -36,8 +43,6 @@
   --color-primary1-700: var(--color-primary1-700);
   --color-primary1-800: var(--color-primary1-800);
   --color-primary1-900: var(--color-primary1-900);
-
-
 
   /* Primary 2 Group */
   --color-primary2-50: var(--color-primary2-50);
@@ -62,17 +67,18 @@
   --color-secondary1-700: var(--color-secundary1-700);
   --color-secondary1-800: var(--color-secundary1-800);
   --color-secondary1-900: var(--color-secundary1-900);
+
   /* Secondary 2 Group */
-  --color-secondary1-50: var(--color-secundary2-50);
-  --color-secondary1-100: var(--color-secundary2-100);
-  --color-secondary1-200: var(--color-secundary2-200);
-  --color-secondary1-300: var(--color-secundary2-300);
-  --color-secondary1-400: var(--color-secundary2-400);
-  --color-secondary1-500: var(--color-secundary2-500);
-  --color-secondary1-600: var(--color-secundary2-600);
-  --color-secondary1-700: var(--color-secundary2-700);
-  --color-secondary1-800: var(--color-secundary2-800);
-  --color-secondary1-900: var(--color-secundary2-900);
+  --color-secondary2-50: var(--color-secundary2-50);
+  --color-secondary2-100: var(--color-secundary2-100);
+  --color-secondary2-200: var(--color-secundary2-200);
+  --color-secondary2-300: var(--color-secundary2-300);
+  --color-secondary2-400: var(--color-secundary2-400);
+  --color-secondary2-500: var(--color-secundary2-500);
+  --color-secondary2-600: var(--color-secundary2-600);
+  --color-secondary2-700: var(--color-secundary2-700);
+  --color-secondary2-800: var(--color-secundary2-800);
+  --color-secondary2-900: var(--color-secundary2-900);
 
   /* Feedback Colors */
   --color-error-50: var(--color-error-50);
@@ -81,23 +87,23 @@
   --color-warning-500: var(--color-warning-500);
   --color-info-500: var(--color-info-500);
 
-  /* --- Animations --- */
-  --animate-spotlight: spotlight 2s ease .75s 1 forwards;
-  --animate-spotlight-v2: spotlightV2 2s ease 1s 1 forwards;
-  --animate-fade-in: FadeIn 200ms linear 1;
-  --animate-fade-out: FadeOut 200ms linear 1;
-  --animate-slide-left: slideLeft 1s ease forwards;
-  --animate-radar: RadarRotation 5s linear infinite forwards;
-  --animate-left-scroll: infinite-scroll 15s linear infinite;
-  --animate-upside-down: upsideDown .2s linear forwards;
-
+  /* --- Animations (sped up) --- */
+  --animate-spotlight: spotlight 0.8s ease 0.15s 1 forwards;
+  --animate-spotlight-v2: spotlightV2 0.8s ease 0.2s 1 forwards;
+  --animate-fade-in: FadeIn 180ms linear 1;
+  --animate-fade-out: FadeOut 180ms linear 1;
+  --animate-slide-left: slideLeft 0.35s ease forwards;
+  --animate-radar: RadarRotation 3.5s linear infinite forwards;
+  --animate-left-scroll: infinite-scroll 12s linear infinite;
+  --animate-upside-down: upsideDown 0.2s linear forwards;
 }
 
 :root {
+  color-scheme: dark;
   --background: #0a0a0a;
   --foreground: #ededed;
 
-  --color-base: #121211;
+  --surface-base: #121211;
   /* neutral 1 */
   --color-neutral1-50: #fefefe;
   --color-neutral1-100: #fcfcfb;
@@ -181,10 +187,11 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --background: #0a0a0a;
   --foreground: #ededed;
 
-  --color-base: #121211;
+  --surface-base: #121211;
   /* neutral 1 */
   --color-neutral1-50: #fefefe;
   --color-neutral1-100: #fcfcfb;
@@ -197,12 +204,16 @@
   --color-neutral1-800: #878786;
   --color-neutral1-900: #676766;
   /* Neutral 2  */
-  --color-neutral2-50: #e6e6e6;
-  --color-neutral2-100: #b0b0b0;
-  --color-neutral2-200: #8a8a8a;
-  --color-neutral2-300: #545454;
-  --color-neutral2-400: #333333;
-  --color-neutral2-500: #000000;
+  --color-neutral2-50: #f8f8f7;
+  --color-neutral2-100: #e8e8e7;
+  --color-neutral2-200: #dddddc;
+  --color-neutral2-300: #cdcdcc;
+  --color-neutral2-400: #c3c3c2;
+  --color-neutral2-500: #b4b4b3;
+  --color-neutral2-600: #a4a4a3;
+  --color-neutral2-700: #80807f;
+  --color-neutral2-800: #636362;
+  --color-neutral2-900: #4c4c4b;
 
   /* Primary 1 */
   --color-primary1-50: #e9e8e7;
@@ -255,49 +266,68 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff;
+  -webkit-box-shadow: 0 0 0px 1000px #111827 inset !important;
+  box-shadow: 0 0 0px 1000px #111827 inset !important;
+  transition: background-color 9999s ease-in-out 0s;
 }
 
 /* ---------------------------------------- Custom Classes ---------------------------------------- */
-/* >>>>> Title Prologues Class <<<<< */
-h1 {
+/* >>>>> Title Prologues Class (matches original c513e05 h1 visually without multiple H1s) <<<<< */
+.prologue-title {
   font-size: 1rem;
   line-height: 1.4;
   text-transform: uppercase;
   color: var(--color-primary2-500);
   width: 100%;
 }
-/* sm - Small */
-@media (min-width: 640px) { 
-  h1 {
-    font-size: 1rem;
-  }
-}
-/* md - Medium */
-@media (min-width: 768px) { 
-  h1 {
-    font-size: 1.25rem;
-  }
-}
-/* lg - Large */
-@media (min-width: 1024px) { 
-  h1 {
-    font-size: 1.25rem;
-  }
-}
-/* xl - Extra Large */
-@media (min-width: 1280px) { 
-    h1 {
-    font-size: 1rem;
-  }
 
+@media (min-width: 640px) {
+  .prologue-title {
+    font-size: 1rem;
+  }
 }
-/* 2xl - Extra Extra Large */
-@media (min-width: 1536px) {
-   h1 {
+
+@media (min-width: 768px) {
+  .prologue-title {
     font-size: 1.25rem;
   }
- }
+}
+
+@media (min-width: 1024px) {
+  .prologue-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .prologue-title {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .prologue-title {
+    font-size: 1.25rem;
+  }
+}
 
 /* >>>>>>>>>> Titles Class <<<<<<<<<< */
 h2 {
@@ -307,111 +337,197 @@ h2 {
   color: white;
   text-transform: uppercase;
 }
-/* sm - Small */
-@media (min-width: 640px) { 
+
+@media (min-width: 640px) {
   h2 {
     font-size: 1.875rem; /* text-3xl */
   }
 }
-/* md - Medium */
-@media (min-width: 768px) { 
+
+@media (min-width: 768px) {
   h2 {
     font-size: 2.25rem; /* text-4xl */
   }
 }
-/* lg - Large */
-@media (min-width: 1024px) { 
+
+@media (min-width: 1024px) {
   h2 {
     font-size: 2.25rem; /* text-5xl */
   }
 }
-/* xl - Extra Large */
-@media (min-width: 1280px) { 
+
+@media (min-width: 1280px) {
   h2 {
     font-size: 2.5rem;
   }
 }
-/* 2xl - Extra Extra Large */
-@media (min-width: 1536px) { }
 
+/* ---------------------------------------- Accessible Details Accordion ---------------------------------------- */
+.dnm-accordion details > summary {
+  list-style: none;
+}
+
+.dnm-accordion details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dnm-accordion details[open] .faq-answer {
+  animation: OpacityFrames 0.2s ease-out 1;
+}
 
 /* ---------------------------------------- ANIMATIONS ---------------------------------------- */
 @keyframes HoverFrames {
-  from  { transform: translate(0%, 0%); }
-  to    { transform: translate(0%, 2%); }
+  from {
+    transform: translate(0%, 0%);
+  }
+  to {
+    transform: translate(0%, 2%);
+  }
 }
 
 @keyframes OpacityFrames {
-  from  { opacity: 0; }
-  to    { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes upsideDown {
-    from  { transform: rotate(0deg);   }
-    to    { transform: rotate(180deg); }
+  from {
+    transform: rotate(0deg);
   }
+  to {
+    transform: rotate(180deg);
+  }
+}
 
 @keyframes spotlight {
-  0%    {   opacity: 0;   transform: translate(-72%, -62%) scale(0.5);  }
-  100%  {   opacity: 1;   transform: translate(-50%, -40%) scale(1);    }
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
 }
 
 @keyframes slideFromRight {
-  0%    {   opacity: 0;   transform: translate(100%, 0%) ;  }
-  100%  {   opacity: 1;   transform: translate(  0%, 0%) ;  }
+  0% {
+    opacity: 0;
+    transform: translate(100%, 0%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0%, 0%);
+  }
 }
 
 @keyframes FadeIn {
-  0%   { opacity: 0; }
-  100% { opacity: 1; }
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 @keyframes RadarRotation {
-  0%    {   opacity: 0.0; transform: rotate(0deg);    }
-  20%   {   opacity: 0.7; }
-  60%   {   opacity: 0.7; }
-  80%   {   opacity: 0.0; transform: rotate(180deg);  }
-  100%  {   opacity: 0.0; transform: rotate(0deg);    }
+  0% {
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  20% {
+    opacity: 0.7;
+  }
+  60% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0;
+    transform: rotate(180deg);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(0deg);
+  }
 }
 
 @keyframes GrowInHorizontal {
-  0%   {  width: 0%;    }
-  100% {  width: 100%;  }
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
 }
+
 @keyframes GrowInVertical {
-  0%   {  height: 0%;    }
-  100% {  height: 100%;  }
+  0% {
+    height: 0%;
+  }
+  100% {
+    height: 100%;
+  }
 }
 
 /* >>>>>>>>>> Contact Form Animations <<<<<<<<<< */
 @keyframes FlashBang {
-  0%    {    opacity: 0.0; transform: scale(0.2, 0.5);    }
-  50%   {    opacity: 1.0; transform: scale(1.5, 2.0); }
-  100%  {    opacity: 0.5; transform: scale(1.0, 1.0);  }
+  0% {
+    opacity: 0;
+    transform: scale(0.2, 0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5, 2);
+  }
+  100% {
+    opacity: 0.5;
+    transform: scale(1, 1);
+  }
 }
 
 @keyframes SlideFromBottom {
-  0%    {   opacity: 0;   transform: translate(  0%, 50%) ;  }
-  100%  {   opacity: 1;   transform: translate(  0%,  0%) ;  }
+  0% {
+    opacity: 0;
+    transform: translate(0%, 50%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0%, 0%);
+  }
 }
 
 @keyframes ZoomOut {
-  0%    {   transform: scale(120%) ;  }
-  100%  {   transform: scale(100%) ;  }
+  0% {
+    transform: scale(120%);
+  }
+  100% {
+    transform: scale(100%);
+  }
 }
-  
-
-
 
 /* -------------------- FIGMA STYLES -------------------- */
-
 .Title {
-
-  font-family: 'Inter';
+  font-family: "Inter";
   font-style: normal;
   font-weight: 900;
   font-size: 3.5rem;
   line-height: 1.2;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

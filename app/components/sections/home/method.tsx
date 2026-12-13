@@ -1,65 +1,80 @@
 "use client";
+
 import { useElementIntersectsScreen } from "@/app/hooks/useElementIntersectsScreen";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const Animation = {
+  transformOrigin: "50% 60%",
+  animation: "OpacityFrames ease-out",
+  animationDuration: "0.45s",
+  animationIterationCount: "1",
+  animationFillMode: "backwards",
+};
 
 export const Method = () => {
   const t = useTranslations("home.section_method");
 
-  // -------------------- Carousel Information -----------------------------------------------------------
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [userInteracted, setUserInteracted] = useState(false);
   const totalSteps = 4;
+
   const handleManualChange = (index: number) => {
+    setUserInteracted(true);
     setCurrentSlide(index);
   };
-  // -----------------------------------------------------------------------------------------------------
 
-  // -------------------- Check when element enters the screen, trigger animations -----------------------
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLElement>(null);
   const { intersecting } = useElementIntersectsScreen(containerRef);
-  // -----------------------------------------------------------------------------------------------------
 
   useEffect(() => {
-    if (!intersecting) return;
+    if (!intersecting || userInteracted) return;
 
-    let intervalId: NodeJS.Timeout;
+    let intervalId: number | undefined;
     let executionCount = 0;
-    const totalTransitionsNeeded = totalSteps; // 3 transitions to get to index 3, +1 to loop back to 0
 
-    const delayId = setTimeout(() => {
-      intervalId = setInterval(() => {
+    const delayId = window.setTimeout(() => {
+      intervalId = window.setInterval(() => {
         executionCount++;
-
-        if (executionCount >= totalTransitionsNeeded) {
+        if (executionCount >= totalSteps) {
           setCurrentSlide(0);
-          clearInterval(intervalId);
+          if (intervalId) window.clearInterval(intervalId);
         } else {
-          setCurrentSlide((prev) => prev + 1);
+          setCurrentSlide((prev) => (prev + 1) % totalSteps);
         }
-      }, 1000);
-    }, 3000);
+      }, 2800);
+    }, 600);
 
     return () => {
-      clearTimeout(delayId);
-      if (intervalId) clearInterval(intervalId);
+      window.clearTimeout(delayId);
+      if (intervalId) window.clearInterval(intervalId);
     };
-  }, [intersecting, totalSteps]);
+  }, [intersecting, userInteracted]);
+
+  const steps = Array.from({ length: totalSteps }, (_, index) => ({
+    index,
+    title: t(`step_titles.${index}.0`),
+    subtitle: t(`step_titles.${index}.1`),
+    paragraph: t(`step_paragraphs.${index}`),
+    deliverable: t(`step_deliverables.${index}`),
+    badge: index === 0 ? t("step_badge_0") : "",
+  }));
 
   return (
     <section
-      className="flex flex-col gap-10 mx-auto py-10 md:py-20 w-full"
+      className="relative flex flex-col gap-10 mx-auto py-10 md:py-20 w-full"
       id="section-method"
       ref={containerRef}
     >
-      {/* -------------------- Corner Glow -------------------- */}
+      {/* -------------------- Corner Glow (Exact original c513e05 SVG) -------------------- */}
       <svg
-        className="top-0 left-0 absolute border-red-500 w-full h-full overflow-visible pointer-events-none ratio-square"
+        aria-hidden="true"
+        className="top-0 left-0 absolute w-full h-full overflow-visible pointer-events-none ratio-square"
         stroke="white"
         strokeWidth={0}
         style={
           intersecting
-            ? { ...Animation, animationDelay: `${0}s` }
+            ? { ...Animation, animationDelay: "0s" }
             : { opacity: 0 }
         }
       >
@@ -89,39 +104,39 @@ export const Method = () => {
           fill="url(#steps-corner-glow-gradient)"
           opacity={0.5}
           stroke="white"
-        ></ellipse>
+        />
       </svg>
 
       {/* -------------------- Header -------------------- */}
       <div className="relative flex flex-col items-center m-auto px-5 md:px-0 w-full lg:w-3/4 text-white">
-        {/* Como trabajamos  */}
-        <h1
-          className="text-center"
+        <p
+          className="prologue-title text-center"
           style={
             intersecting
-              ? { ...Animation, animationDelay: `${0}s` }
+              ? { ...Animation, animationDelay: "0s" }
               : { opacity: 0 }
           }
         >
           {t("title-prologue")}
-        </h1>
-        {/* ASI ESTRUCTURAMOS...  */}
+        </p>
+
         <h2
           className="flex flex-col mx-auto pt-3 lg:w-full text-neutral2-500 text-center"
           style={
             intersecting
-              ? { ...Animation, animationDelay: `${0.5}s` }
+              ? { ...Animation, animationDelay: "0.1s" }
               : { opacity: 0 }
           }
         >
           <span className="text-primary2-500">{t("title.0")}</span>
-          <span className="">{t("title.1")}</span>{" "}
+          <span>{t("title.1")}</span>
         </h2>
+
         <p
-          className="flex flex-col pt-12 text-lg"
+          className="flex flex-col pt-8 md:pt-12 text-lg"
           style={
             intersecting
-              ? { ...Animation, animationDelay: `${1}s` }
+              ? { ...Animation, animationDelay: "0.2s" }
               : { opacity: 0 }
           }
         >
@@ -131,63 +146,42 @@ export const Method = () => {
         </p>
       </div>
 
-      {/* -------------------- Carousel -------------------- */}
-      <Carousel
-        totalSteps={totalSteps}
-        currentSlide={currentSlide}
-        handleManualChange={handleManualChange}
-        startAnimation={intersecting}
-      />
-    </section>
-  );
-};
+      {/* -------------------- Original c513e05 SVG Carousel across ALL breakpoints with Single Active Card Container (Ficha 04) -------------------- */}
+      <div className="relative flex flex-col px-5 md:px-0 lg:px-0">
+        <div className="relative flex flex-row justify-between w-full">
+          {steps.map((s) => (
+            <CarouselStep
+              key={`method-carousel-${s.index}`}
+              index={s.index}
+              step={currentSlide}
+              setStep={handleManualChange}
+              title={s.title}
+              subtitle={s.subtitle}
+              startAnimation={intersecting}
+            />
+          ))}
+        </div>
 
-const Carousel = ({
-  totalSteps,
-  currentSlide,
-  handleManualChange,
-  startAnimation,
-}: {
-  totalSteps: number;
-  currentSlide: number;
-  handleManualChange: any;
-  startAnimation: boolean;
-}) => {
-  const t = useTranslations("home.section_method");
-
-  return (
-    <div className="relative flex flex-col px-5 md:px-0 lg:px-0">
-      <div className="relative flex flex-row justify-between w-full">
-        {new Array(totalSteps).fill(null).map((_, index) => (
-          <CarouselStep
-            key={`method-carousel-${index}`}
-            index={index}
-            step={currentSlide}
-            setStep={handleManualChange} // Pass the wrapper function here
-            title={t(`step_titles.${index}.0`)}
-            subtitle={t(`step_titles.${index}.1`)}
-            startAnimation={startAnimation}
-          />
-        ))}
-      </div>
-      <div
-        className="relative w-full h-40 lg:h-30"
-        style={
-          startAnimation
-            ? { ...Animation, animationDelay: `1.5s` }
-            : { opacity: 0 }
-        }
-      >
-        {new Array(totalSteps).fill(null).map((_, index) => (
+        {/* Single active card container prevents outgoing/incoming text overlap on mobile & desktop */}
+        <div
+          className="relative w-full min-h-40 lg:min-h-48"
+          style={
+            intersecting
+              ? { ...Animation, animationDelay: "0.3s" }
+              : { opacity: 0 }
+          }
+        >
           <CarouselCard
-            key={`method-card-${index}`}
-            index={index}
-            step={currentSlide}
-            title={t(`step_paragraphs.${index}`)}
+            key={`method-card-${currentSlide}`}
+            index={currentSlide}
+            paragraph={steps[currentSlide].paragraph}
+            deliverableLabel={t("deliverable_label")}
+            deliverable={steps[currentSlide].deliverable}
+            badge={steps[currentSlide].badge}
           />
-        ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
@@ -201,7 +195,7 @@ const CarouselStep = ({
 }: {
   index: number;
   step: number;
-  setStep: any;
+  setStep: (index: number) => void;
   title: string;
   subtitle: string;
   startAnimation: boolean;
@@ -211,14 +205,16 @@ const CarouselStep = ({
       className="flex flex-col items-center gap-7 w-1/4"
       style={
         startAnimation
-          ? { ...Animation, animationDelay: `${index + 2}s` }
+          ? { ...Animation, animationDelay: `${0.22 + index * 0.08}s` }
           : { opacity: 0 }
       }
     >
-      {/* Circle  */}
-
+      {/* Circle + Horizontal SVG gradient line */}
       <div className="relative w-full h-auto cursor-pointer">
-        <svg className="z-0 absolute w-full h-full overflow-visible duration-1000 pointer-events-none">
+        <svg
+          aria-hidden="true"
+          className="z-0 absolute w-full h-full overflow-visible duration-300 pointer-events-none"
+        >
           <defs>
             <linearGradient
               id="method-step-horizontal-gradient"
@@ -227,26 +223,16 @@ const CarouselStep = ({
               x2="100%"
               y2="0%"
             >
-              <stop offset={`0%`} stopColor="#fff" stopOpacity="0" />
-              <stop offset={`50%`} stopColor="var(--color-primary2-500)" />
-              <stop offset={`100%`} stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient
-              id="method-step-vertical-gradient"
-              x1="0%"
-              y1="0%"
-              y2="100%"
-              x2="0%"
-            >
-              <stop offset={`0%`} stopColor="#fff" stopOpacity="0" />
-              <stop offset={`90%`} stopColor="var(--color-primary2-500)" />
+              <stop offset="0%" stopColor="#fff" stopOpacity="0" />
+              <stop offset="50%" stopColor="var(--color-primary2-500)" />
+              <stop offset="100%" stopColor="#fff" stopOpacity="0" />
             </linearGradient>
 
-            <mask id={`mask-method-step-1`}>
-              <rect x={"50%"} y="0" width="100%" height="100%" fill="white" />
+            <mask id="mask-method-step-1">
+              <rect x="50%" y="0" width="100%" height="100%" fill="white" />
             </mask>
-            <mask id={`mask-method-step-4`}>
-              <rect x={"-75%"} y="0" width="125%" height="100%" fill="white" />
+            <mask id="mask-method-step-4">
+              <rect x="-75%" y="0" width="125%" height="100%" fill="white" />
             </mask>
           </defs>
           <g>
@@ -256,65 +242,79 @@ const CarouselStep = ({
               width="200%"
               height="2px"
               fill="url(#method-step-horizontal-gradient)"
-              opacity={step == index ? 1 : 0}
-              className="duration-1000"
+              opacity={step === index ? 1 : 0}
+              className="duration-300"
               mask={
-                index == 0
-                  ? `url(#mask-method-step-1)`
-                  : index == 3
-                    ? `url(#mask-method-step-4)`
-                    : ""
+                index === 0
+                  ? "url(#mask-method-step-1)"
+                  : index === 3
+                    ? "url(#mask-method-step-4)"
+                    : undefined
               }
             />
           </g>
         </svg>
         <button
-          className={`z-10 flex  relative p-1 cursor-pointer mx-auto  duration-500 bg-black shadow-primary2-500 rounded-full h-12 outline-2 w-12 md:h-15 md:w-15 
-          ${step == index ? "text-primary2-500 outline-primary2-500 shadow-lg " : "text-neutral1-700  outline-neutral1-700"}`}
-          onClick={() => {
-            setStep(index);
-          }}
+          type="button"
+          aria-pressed={step === index}
+          className={`z-10 flex relative p-1 cursor-pointer mx-auto duration-300 bg-black shadow-primary2-500 rounded-full h-12 outline-2 w-12 md:h-15 md:w-15 ${
+            step === index
+              ? "text-primary2-500 outline-primary2-500 shadow-lg"
+              : "text-neutral1-700 outline-neutral1-700 hover:text-white"
+          }`}
+          onClick={() => setStep(index)}
         >
-          <p className="m-auto w-min h-min font-semibold text-2xl md:text-3xl 2xl:text-3xl">
+          <span className="m-auto w-min h-min font-semibold text-2xl md:text-3xl 2xl:text-3xl">
             {index + 1}
-          </p>
+          </span>
         </button>
       </div>
 
-      {/* Text  */}
-      <p
-        className={`duration-500 uppercase text-center flex flex-col scale-90 md:scale-100 text-xs md:text-xl lg:text-xl ${step == index ? "font-bold" : ""}`}
+      {/* Text */}
+      <button
+        type="button"
+        onClick={() => setStep(index)}
+        className={`duration-300 uppercase text-center flex flex-col scale-90 md:scale-100 text-xs md:text-xl lg:text-xl cursor-pointer ${
+          step === index
+            ? "font-bold text-[#ededed]"
+            : "text-[#ededed] hover:text-white"
+        }`}
       >
-        <span> {title} </span>
+        <span>{title}</span>
         <span>{subtitle}</span>
-      </p>
+      </button>
     </div>
   );
 };
 
 const CarouselCard = ({
   index,
-  step,
-  title,
+  paragraph,
+  deliverableLabel,
+  deliverable,
+  badge,
 }: {
   index: number;
-  step: number;
-  title: string;
+  paragraph: string;
+  deliverableLabel: string;
+  deliverable: string;
+  badge: string;
 }) => {
   return (
     <div
-      className={`absolute mt-7 md:mt-7 lg:mt-18  w-full h-fit  duration-500 ${step == index ? "opacity-100" : "opacity-0"}`}
+      className="relative mt-7 md:mt-7 lg:mt-18 w-full h-fit animate-fade-in"
     >
-      {/* Vertical line  */}
+      {/* Vertical line matching c513e05 */}
       <div
-        className="top-0 left-0 z-20 absolute w-1/4 h-7 xl:h-20 overflow-visible"
+        className="top-0 left-0 z-20 absolute w-1/4 h-7 xl:h-20 overflow-visible pointer-events-none"
         style={{
           transform: `translate(${index * 100}%,0%)`,
         }}
       >
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
-          className={`mx-auto w-1 h-full  overflow-visible `}
+          className="mx-auto w-1 h-full overflow-visible"
         >
           <defs>
             <linearGradient
@@ -341,10 +341,12 @@ const CarouselCard = ({
           />
         </svg>
       </div>
-      {/* Background and border gradient  */}
+
+      {/* Background and border gradient matching c513e05 */}
       <svg
+        aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
-        className="top-0 left-0 z-0 absolute w-full h-full overflow-visible"
+        className="top-0 left-0 z-0 absolute w-full h-full overflow-visible pointer-events-none"
       >
         <defs>
           <linearGradient
@@ -376,21 +378,21 @@ const CarouselCard = ({
           }}
         />
       </svg>
-      <div className="relative p-5 2xl:p-7 rounded-lg w-full h-fit text-white align-middle">
+
+      <div className="relative flex flex-col gap-3 p-5 2xl:p-7 rounded-lg w-full h-fit text-white align-middle">
+        {badge && (
+          <span className="font-semibold text-primary2-500 text-xs uppercase tracking-wider">
+            {badge}
+          </span>
+        )}
         <p className="flex flex-col gap-2 w-full text-xl md:text-2xl lg:text-2xl">
-          <span>{title}</span>
+          <span>{paragraph}</span>
+        </p>
+        <p className="pt-2 border-t border-white/15 text-neutral2-200 text-base md:text-lg">
+          <strong className="text-primary2-400">{deliverableLabel} </strong>
+          {deliverable}
         </p>
       </div>
     </div>
   );
 };
-
-const Animation = {
-  transformOrigin: "50% 60%",
-  animation: "OpacityFrames linear",
-  animationDuration: "1.5s",
-  animationIterationCount: "1",
-  animationFillMode: "backwards",
-};
-
-const useAutoNavigate = () => {};
